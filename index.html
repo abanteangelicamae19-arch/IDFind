@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDFind - Campus ID Lost and Found</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="bar">
+        <a class="logo" href="#home">ID<span>Find</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+        <nav id="nav" aria-label="Main">
+            <a href="#home" data-view="home">Home</a>
+            <a href="#report" data-view="report">Report</a>
+            <a href="#found" data-view="found">Found IDs</a>
+            <a href="#activity" data-view="activity">My Activity</a>
+            <a href="#account" data-view="account" id="navAccount">Sign in</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<noscript><div class="panel">IDFind needs JavaScript to run.</div></noscript>
+
+<section id="view-home" class="view">
+    <div class="hero">
+        <div class="hero-mark"><img src="bsu-logo.jpg" alt="Batangas State University logo"></div>
+        <div class="hero-copy">
+            <p class="hero-kicker">BATANGAS STATE UNIVERSITY • ALANGILAN CAMPUS</p>
+            <h1>Campus ID Lost and Found</h1>
+            <p>Lost your student ID? Don't worry. Report it, check the list of found IDs, and claim it back once the office verifies it's yours.</p>
+            <div class="hero-actions">
+                <a class="btn btn-mint" href="#report">✎ &nbsp; Report an ID</a>
+                <a class="btn btn-ghost" href="#found">⌕ &nbsp; Browse found IDs</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="home-glass dashboard-section" aria-label="Dashboard">
+        <h2 class="section-title"><span class="title-mark">▮</span> Dashboard</h2>
+        <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="home-glass steps-section" aria-label="How it works">
+        <h2 class="section-title"><span class="title-mark">⚙</span> How it works</h2>
+        <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Sign in</h3><p>Enter your SR Code and details so we can match your reports and claims.</p></div>
+        <div class="step"><div class="num">2</div><h3>Report</h3><p>Lost your ID? File a lost report. Found someone's ID? File a found report.</p></div>
+        <div class="step"><div class="num">3</div><h3>Admin verifies</h3><p>The office reviews found IDs before they are listed publicly.</p></div>
+        <div class="step"><div class="num">4</div><h3>Claim it</h3><p>If an ID matches your SR Code, request a claim and show your proof of identity at pickup.</p></div>
+        </div>
+    </section>
+</section>
+
+<section id="view-account" class="view" hidden>
+    <div class="panel">
+        <h2 id="accountTitle">Sign in / Register</h2>
+        <p class="muted" id="accountIntro">Enter your SR Code. If you have registered before, your saved profile will load automatically.</p>
+
+        <div id="accountErrors" class="errors" role="alert" hidden></div>
+
+        <form id="accountForm" novalidate>
+            <div class="grid">
+                <div class="full">
+                    <label for="acctSr">SR Code <span class="req">*</span></label>
+                    <input id="acctSr" autocomplete="off" placeholder="e.g. 24-12345" maxlength="15">
+                </div>
+            </div>
+            <div class="actions" id="lookupActions">
+                <button class="btn" type="button" id="lookupBtn">Continue with SR Code</button>
+            </div>
+            <div id="profileFields" hidden>
+            <div class="grid">
+                <div>
+                    <label for="acctName">Full Name <span class="req">*</span></label>
+                    <input id="acctName" autocomplete="name" placeholder="Juan Dela Cruz" maxlength="80">
+                </div>
+                <div>
+                    <label for="acctCourse">Course / Program <span class="req">*</span></label>
+                    <input id="acctCourse" placeholder="e.g. BSIT" maxlength="40">
+                </div>
+                <div>
+                    <label for="acctYear">Year Level <span class="req">*</span></label>
+                    <select id="acctYear"></select>
+                </div>
+                <div class="full">
+                    <label for="acctContact">Contact Number <span class="req">*</span></label>
+                    <input id="acctContact" class="phone" inputmode="numeric" autocomplete="tel" placeholder="09XXXXXXXXX" maxlength="11">
+                </div>
+            </div>
+
+            </div>
+
+            <label class="check" for="acctConsent" id="consentRow" hidden>
+                <input type="checkbox" id="acctConsent">
+                <span>I agree that IDFind may store my name, SR Code and contact number to help return lost IDs. Only campus admins can see my contact details.</span>
+            </label>
+
+            <div class="actions">
+                <button class="btn" type="submit" id="accountSubmit" hidden>Register account</button>
+                <button class="btn btn-gray" type="button" id="logoutBtn" data-action="logout" hidden>Log out</button>
+            </div>
+        </form>
+        <p class="note">Demo build: student profile is stored in this browser; reports and claims are shared through the campus server.</p>
+    </div>
+</section>
+
+<section id="view-report" class="view" hidden>
+    <div class="panel">
+        <h2>Report a Lost or Found ID</h2>
+        <p class="muted">Fields marked * are required.</p>
+
+        <div id="reportErrors" class="errors" role="alert" hidden></div>
+
+        <form id="reportForm" novalidate style="margin-top:16px;">
+            <fieldset class="seg">
+                <legend class="sr-only">Report type</legend>
+                <label class="seg-opt"><input type="radio" name="reportType" value="Lost" checked><span>I lost my ID</span></label>
+                <label class="seg-opt"><input type="radio" name="reportType" value="Found"><span>I found an ID</span></label>
+            </fieldset>
+
+            <div id="lostOnly" class="callout">
+                Reporting as <b id="reportAs"></b>. Your lost report is linked to your SR Code, so you can only report your own ID.
+            </div>
+
+            <div class="grid">
+                <div>
+                    <label for="rptDate" id="dateLabel">Date lost *</label>
+                    <input type="date" id="rptDate">
+                </div>
+                <div class="full">
+                    <label for="rptLoc" id="locLabel">Where did you last see it? (optional)</label>
+                    <input id="rptLoc" placeholder="e.g. Library, Canteen, Gate 2" maxlength="120">
+                </div>
+
+                <div id="foundOnly" class="full" hidden>
+                    <div class="callout">Enter the owner details printed on the ID you found. The SR Code is used to match the ID with its owner.</div>
+                    <div class="grid">
+                        <div>
+                            <label for="fndName">Name on ID <span class="req">*</span></label>
+                            <input id="fndName" maxlength="80" autocomplete="off">
+                        </div>
+                        <div>
+                            <label for="fndSr">SR Code on ID <span class="req">*</span></label>
+                            <input id="fndSr" maxlength="15" autocomplete="off" placeholder="e.g. 24-12345">
+                        </div>
+                        <div>
+                            <label for="fndCourse">Course / Program <span class="req">*</span></label>
+                            <input id="fndCourse" maxlength="40" autocomplete="off">
+                        </div>
+                        <div>
+                            <label for="fndYear">Year Level <span class="req">*</span></label>
+                            <select id="fndYear"></select>
+                        </div>
+                        <div>
+                            <label for="fndDrop">Where will the ID be left? <span class="req">*</span></label>
+                            <select id="fndDrop">
+                                <option value="">Select drop-off point</option>
+                                <option>Security Office</option>
+                                <option>Registrar's Office</option>
+                                <option>Student Affairs Office</option>
+                                <option>Main Gate guard house</option>
+                                <option>I'm keeping it safe (contact me)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="fndContact">Your contact number (finder) <span class="req">*</span></label>
+                            <input id="fndContact" class="phone" inputmode="numeric" placeholder="09XXXXXXXXX" maxlength="11">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full">
+                    <label for="rptNotes">Additional details (optional)</label>
+                    <textarea id="rptNotes" maxlength="300" placeholder="Anything that helps identify or return the ID"></textarea>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Submit Report</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section id="view-found" class="view" hidden>
+    <h2 class="section-title">Available Found IDs</h2>
+    <p class="muted" style="margin:-8px 0 16px;">Only IDs verified by an admin are listed. If an ID matches your SR Code, you'll see a Request Claim button.</p>
+
+    <div class="toolbar">
+        <div>
+            <label for="foundSearch">Search</label>
+            <input type="search" id="foundSearch" placeholder="Search by location, drop-off point, date, or last 4 digits">
+        </div>
+    </div>
+
+    <div id="foundList"></div>
+</section>
+
+<section id="view-activity" class="view" hidden>
+    <div id="activityContent"></div>
+</section>
+
+
+</main>
+
+<footer>
+    <h3>IDFind - Campus ID Lost and Found System</h3>
+    <p>Helping students find and recover their lost IDs.</p>
+    <p>&copy; 2026 IDFind &middot; Demo build: shared reports and claims require the campus server to be running.</p>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

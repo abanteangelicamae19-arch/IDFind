@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDFind - Admin Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="bar">
+<a class="logo" href="index.html">ID<span>Find</span> <small style="font-size:13px">ADMIN</small></a>
+<nav><a href="index.html">Student Website</a></nav>
+</div></header>
+<main>
+<section id="loginPanel" class="panel narrow">
+<h2>Admin Verification Portal</h2>
+<p class="muted">This separate page is for authorized campus administrators only.</p>
+<form id="adminLogin" style="margin-top:16px">
+<label for="adminPassword">Admin password</label>
+<input id="adminPassword" type="password" autocomplete="current-password" required>
+<div class="actions"><button class="btn" type="submit">Admin Login</button></div>
+<p id="loginError" class="errors" hidden>Incorrect admin password.</p>
+</form>
+</section>
+<section id="adminPanel" hidden>
+<div class="item-head"><div><h2 class="section-title">Admin Dashboard</h2><p class="muted">Private report review and claim verification</p></div>
+<button class="btn btn-gray" id="logoutBtn" type="button">Log out</button></div>
+<div class="toolbar"><div><label for="filter">Report type</label><select id="filter"><option>All</option><option>Lost</option><option>Found</option></select></div></div>
+<h3 class="sub-title">Student Reports</h3><div id="reports"></div>
+<h3 class="sub-title">Claim Requests</h3><div id="claims"></div>
+<div class="actions"><button class="btn btn-red btn-sm" id="resetBtn" type="button">Reset all demo data</button></div>
+</section>
+</main>
+<footer><h3>IDFind - Admin Portal</h3><p>Authorized administrators only</p></footer>
+<script src="admin-portal.js"></script>
+</body></html>
